@@ -21,3 +21,10 @@
 - 팀원 6인(이원재 PM·AI, 박성호 FE·AI, 박성진 FE, 윤민재 BE, 정찬영 BE, 김명관 AI)으로 명단 갱신, 데스크톱 그리드를 5열 → 3열로 조정
 - 팀원 아바타 placeholder를 점선 원 → 검은 원 + 프로필 아이콘(SVG data URI)으로 교체
 - 푸터의 "2026 세종특별자치시 데이터·AI 활용 경진대회 출품작" 문구 삭제, GitHub 링크를 `https://github.com/wonjae1230/Guider`로 교체
+
+## 2026-08-16 — GitHub Pages 배포를 위해 랜딩 페이지 파일을 저장소 루트로 이동
+
+- GitHub Pages(Deploy from branch, `/` root 설정)가 저장소 루트의 `index.html`을 요구해 `https://hoho715-park.github.io/guider_introduce/` 접속 시 404가 발생하던 문제 해결
+- `guider-landing/index.html`, `style.css`, `script.js`, `assets/`를 저장소 루트로 이동(`git mv`), 빈 `guider-landing/` 폴더 삭제
+- 모든 내부 참조가 파일 기준 상대경로였기 때문에 경로 수정 없이 그대로 유효함을 확인. 로컬 서버로 index.html/style.css/script.js/assets/logo.png/assets/demo.mp4 200 응답 재확인
+- 상세 원인·해결 내용은 `docs/TROUBLESHOOTING.md`에 별도 기록
