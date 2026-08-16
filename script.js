@@ -1,19 +1,3 @@
-// 데모 영상이 없을 경우 안내 문구로 대체
-(function () {
-  const video = document.getElementById('demoVideo');
-  const fallback = document.getElementById('videoFallback');
-  if (!video || !fallback) return;
-
-  video.addEventListener('error', showFallback, true);
-  const source = video.querySelector('source');
-  if (source) source.addEventListener('error', showFallback);
-
-  function showFallback() {
-    video.hidden = true;
-    fallback.hidden = false;
-  }
-})();
-
 // 스크롤에 따라 섹션을 서서히 드러내는 연출
 (function () {
   const targets = document.querySelectorAll('.section');

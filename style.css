@@ -248,22 +248,12 @@ h1, h2, p, ol, ul {
 }
 
 .video-wrap video,
-.video-wrap iframe {
+.video-wrap iframe,
+.video-wrap img {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
-}
-
-.video-fallback {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  background: var(--bg-elevated);
 }
 
 /* ===== Metrics ===== */

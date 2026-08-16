@@ -35,3 +35,9 @@
 - Puppeteer/Playwright로 배포 URL을 직접 로드해 Chrome·WebKit 양쪽 엔진에서는 재생이 성공하는 것을 확인 → 사용자 실제 환경의 하드웨어 비디오 디코더 호환성 문제로 추정
 - `ffmpeg -c:v libx264 -profile:v high -level 4.0 -pix_fmt yuv420p -c:a aac -movflags +faststart`로 `assets/demo.mp4`를 완전히 재인코딩(기존은 원본 그대로 무손실 remux만 적용한 상태였음). 용량도 12.4MB → 3.0MB로 감소
 - 상세 진단 과정은 `docs/TROUBLESHOOTING.md`에 기록
+
+## 2026-08-16 — 시연 영상을 GIF로 전환
+
+- 재인코딩까지 했음에도 사용자 실제 환경에서 `<video>` 재생이 계속 실패해, `<video>`를 걷어내고 `assets/demo.gif`(640×370, 12fps, 6.1MB, `ffmpeg palettegen/paletteuse`로 생성)를 `<img>`로 표시하는 방식으로 전환. 이미지 태그는 코덱/디코더 이슈 자체가 없어 재생 실패 원인을 근본적으로 제거함
+- `script.js`의 video error 감지·fallback 로직(`demoVideo`, `videoFallback`) 제거, `style.css`의 `.video-fallback` 규칙 제거, `.video-wrap` 대상에 `img` 추가
+- 나중에 mp4/유튜브 방식으로 되돌릴 수 있도록 index.html에 대체 코드 주석 유지, 기존 `assets/demo.mp4`는 삭제하지 않고 보관

@@ -86,23 +86,20 @@
     <h2 class="section__title">직접 확인해보세요</h2>
 
     <div class="video-wrap">
-      <video
-        id="demoVideo"
-        controls
-        preload="metadata"
-        playsinline
-        poster="assets/logo.png">
-        <source src="assets/demo.mp4" type="video/mp4">
-        브라우저가 video 태그를 지원하지 않습니다.
-      </video>
-      <div id="videoFallback" class="video-fallback" hidden>
-        <p>시연 영상을 준비 중입니다 🙏</p>
-      </div>
+      <img src="assets/demo.gif" alt="Guider 시연 영상" loading="lazy">
     </div>
 
     <!--
-      유튜브 링크로 대체하고 싶다면 위 <div class="video-wrap"> 내부를
-      아래 iframe 블록으로 교체하세요. (assets/demo.mp4가 없을 때 사용)
+      영상 파일(mp4)로 교체하고 싶다면 위 <div class="video-wrap"> 내부를
+      아래 video 블록으로 교체하세요.
+
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline poster="assets/logo.png">
+          <source src="assets/demo.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      유튜브 링크로 대체하고 싶다면 아래 iframe 블록을 사용하세요.
 
       <div class="video-wrap">
         <iframe
