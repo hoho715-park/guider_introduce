@@ -28,3 +28,10 @@
 - `guider-landing/index.html`, `style.css`, `script.js`, `assets/`를 저장소 루트로 이동(`git mv`), 빈 `guider-landing/` 폴더 삭제
 - 모든 내부 참조가 파일 기준 상대경로였기 때문에 경로 수정 없이 그대로 유효함을 확인. 로컬 서버로 index.html/style.css/script.js/assets/logo.png/assets/demo.mp4 200 응답 재확인
 - 상세 원인·해결 내용은 `docs/TROUBLESHOOTING.md`에 별도 기록
+
+## 2026-08-16 — 데모 영상 재인코딩 (배포 환경 재생 불가 대응)
+
+- 배포된 GitHub Pages에서 실제 브라우저(시크릿·게스트 모드 포함)로 데모 영상이 재생되지 않는 문제 발생. 네트워크 요청은 206으로 정상 응답했으나 재생은 계속 실패
+- Puppeteer/Playwright로 배포 URL을 직접 로드해 Chrome·WebKit 양쪽 엔진에서는 재생이 성공하는 것을 확인 → 사용자 실제 환경의 하드웨어 비디오 디코더 호환성 문제로 추정
+- `ffmpeg -c:v libx264 -profile:v high -level 4.0 -pix_fmt yuv420p -c:a aac -movflags +faststart`로 `assets/demo.mp4`를 완전히 재인코딩(기존은 원본 그대로 무손실 remux만 적용한 상태였음). 용량도 12.4MB → 3.0MB로 감소
+- 상세 진단 과정은 `docs/TROUBLESHOOTING.md`에 기록
