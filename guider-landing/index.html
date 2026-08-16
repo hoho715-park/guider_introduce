@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Guider — 클릭할 곳을 알려주는 AI 웹 내비게이터</title>
+<meta name="description" content="웹페이지를 분석해 클릭할 곳을 화살표로 가리켜주는 AI 웹 내비게이터, Guider">
+
+<!-- Pretendard 웹폰트 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" as="style" crossorigin
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" />
+
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 1. 히어로 ============ -->
+<header class="hero">
+  <div class="hero__inner">
+    <img class="hero__logo" src="assets/logo.png" alt="Guider 로고" width="88" height="106">
+    <h1 class="hero__title">설명은 그만.<br><span class="grad-text">Guider</span>와 함께 클릭.</h1>
+    <p class="hero__desc">웹페이지를 분석해 클릭할 곳을 직접<br>화살표로 가리켜주는 AI 웹 내비게이터</p>
+  </div>
+  <a href="#problem" class="scroll-cue" aria-label="아래로 스크롤">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 4v14m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</header>
+
+<main>
+
+  <!-- ============ 2. 문제 제기 ============ -->
+  <section id="problem" class="section problem">
+    <div class="divider-arrow" aria-hidden="true">→</div>
+    <h2 class="section__title">웹사이트는 점점 똑똑해지고 있지만,<br>사람은 점점 어려워지고 있습니다</h2>
+    <p class="section__body">
+      메뉴와 기능이 늘어날수록 사용자는 어디를 눌러야 할지 몰라 헤맵니다.
+      화면은 복잡해지고, 클릭 한 번의 확신은 점점 줄어듭니다.
+    </p>
+    <div class="stat-callout">
+      <p class="stat-callout__number">48.3<span>%</span></p>
+      <p class="stat-callout__desc">60~74세 이용자가 웹 디자인 복잡성으로 인해 불편을 느꼈다고 응답</p>
+      <p class="stat-callout__source">출처: 2024년 정부 설문조사</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. 솔루션 소개 ============ -->
+  <section class="section solution">
+    <div class="divider-arrow" aria-hidden="true">→</div>
+    <h2 class="section__title">Guider는 이렇게 작동합니다</h2>
+    <ol class="steps">
+      <li class="steps__item">
+        <span class="steps__num">1</span>
+        <p>사용자가 자연어로 질문</p>
+      </li>
+      <li class="steps__item">
+        <span class="steps__num">2</span>
+        <p>현재 페이지의 DOM 구조에서 클릭 가능 요소 추출·요약</p>
+      </li>
+      <li class="steps__item">
+        <span class="steps__num">3</span>
+        <p>Claude AI가 질문 의도에 맞는 요소 판별</p>
+      </li>
+      <li class="steps__item">
+        <span class="steps__num">4</span>
+        <p>화면 위에 화살표 인디케이터로 클릭 위치 표시</p>
+      </li>
+    </ol>
+
+    <div class="compare">
+      <div class="compare__item">
+        <p class="compare__label">챗봇과 다른 점</p>
+        <p class="compare__text">말로만 설명하지 않고, 실제 위치를 화면에 직접 보여줍니다.</p>
+      </div>
+      <div class="compare__item">
+        <p class="compare__label">AI Agent와 다른 점</p>
+        <p class="compare__text">대신 행동하지 않고, 사용자가 직접 판단하고 클릭하게 해 오작동·정보노출 리스크를 낮춥니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. 시연 영상 ============ -->
+  <section class="section demo">
+    <div class="divider-arrow" aria-hidden="true">→</div>
+    <h2 class="section__title">직접 확인해보세요</h2>
+
+    <div class="video-wrap">
+      <video
+        id="demoVideo"
+        controls
+        preload="metadata"
+        playsinline
+        poster="assets/logo.png">
+        <source src="assets/demo.mp4" type="video/mp4">
+        브라우저가 video 태그를 지원하지 않습니다.
+      </video>
+      <div id="videoFallback" class="video-fallback" hidden>
+        <p>시연 영상을 준비 중입니다 🙏</p>
+      </div>
+    </div>
+
+    <!--
+      유튜브 링크로 대체하고 싶다면 위 <div class="video-wrap"> 내부를
+      아래 iframe 블록으로 교체하세요. (assets/demo.mp4가 없을 때 사용)
+
+      <div class="video-wrap">
+        <iframe
+          width="100%"
+          height="100%"
+          src="https://www.youtube.com/embed/YOUTUBE_VIDEO_ID"
+          title="Guider 시연 영상"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    -->
+  </section>
+
+  <!-- ============ 5. 성과 지표 ============ -->
+  <section class="section metrics">
+    <div class="divider-arrow" aria-hidden="true">→</div>
+    <h2 class="section__title">숫자로 보는 Guider</h2>
+    <div class="metrics__grid">
+      <div class="metric-card">
+        <p class="metric-card__num" data-count-to="100" data-suffix="%">0%</p>
+        <p class="metric-card__label">과제 성공률</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-card__num" data-count-to="79" data-suffix="%">0%</p>
+        <p class="metric-card__label">평균 완료시간 감소</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-card__num" data-count-to="0.4" data-suffix="회" data-decimals="1">0회</p>
+        <p class="metric-card__label">평균 오클릭 횟수</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-card__num" data-count-to="4.6" data-suffix=" / 5.0" data-decimals="1">0 / 5.0</p>
+        <p class="metric-card__label">사용자 만족도</p>
+      </div>
+      <div class="metric-card metric-card--wide">
+        <p class="metric-card__num" data-count-to="100" data-suffix="%">0%</p>
+        <p class="metric-card__label">재사용 의사</p>
+      </div>
+    </div>
+    <p class="metrics__note">50명 대상 실사용 테스트 기준</p>
+  </section>
+
+  <!-- ============ 6. 팀 소개 ============ -->
+  <section class="section team">
+    <div class="divider-arrow" aria-hidden="true">→</div>
+    <h2 class="section__title">팀 조홍소</h2>
+    <ul class="team__list">
+      <li class="team__card">
+        <div class="team__avatar" aria-hidden="true"></div>
+        <p class="team__name">이원재</p>
+        <p class="team__role">PM, AI</p>
+      </li>
+      <li class="team__card">
+        <div class="team__avatar" aria-hidden="true"></div>
+        <p class="team__name">박성호</p>
+        <p class="team__role">FE, AI</p>
+      </li>
+      <li class="team__card">
+        <div class="team__avatar" aria-hidden="true"></div>
+        <p class="team__name">박성진</p>
+        <p class="team__role">FE</p>
+      </li>
+      <li class="team__card">
+        <div class="team__avatar" aria-hidden="true"></div>
+        <p class="team__name">윤민재</p>
+        <p class="team__role">BE</p>
+      </li>
+      <li class="team__card">
+        <div class="team__avatar" aria-hidden="true"></div>
+        <p class="team__name">정찬영</p>
+        <p class="team__role">BE</p>
+      </li>
+      <li class="team__card">
+        <div class="team__avatar" aria-hidden="true"></div>
+        <p class="team__name">김명관</p>
+        <p class="team__role">AI</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ 7. 기술 스택 ============ -->
+  <section class="section stack">
+    <div class="divider-arrow" aria-hidden="true">→</div>
+    <h2 class="section__title">기술 스택</h2>
+    <ul class="badges">
+      <li class="badge">Chrome Extension (Manifest V3)</li>
+      <li class="badge">React / Vite</li>
+      <li class="badge">Express</li>
+      <li class="badge">Claude API</li>
+      <li class="badge">Shadow DOM</li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- ============ 8. 푸터 ============ -->
+<footer class="footer">
+  <a class="footer__gh" href="https://github.com/wonjae1230/Guider" target="_blank" rel="noopener noreferrer">GitHub 저장소 바로가기 →</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

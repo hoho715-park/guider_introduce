@@ -1,0 +1,23 @@
+# DEVLOG
+
+## 2026-08-16 — Guider QR 랜딩 페이지 초안 제작
+
+부스 전시용 QR 코드 랜딩 페이지를 `guider-landing/` 폴더에 정적 페이지(HTML/CSS/JS, 빌드 도구 불필요)로 제작.
+
+- 구성: 히어로 → 문제 제기(48.3% 통계 카드) → 솔루션 4단계 → 시연 영상(assets/demo.mp4 플레이스홀더, 유튜브 iframe 대체 코드 주석 포함) → 성과 지표 5종(카운트업 애니메이션) → 팀 소개(가이드라인, 5인) → 기술 스택 뱃지 → 푸터
+- 디자인: 다크 배경 + 핑크(#FF5FA2)→퍼플(#A855F7) 그라디언트, Pretendard Variable 웹폰트(jsdelivr CDN), 모바일 퍼스트 반응형(768px 이상에서 그리드 컬럼 확장)
+- 로고: 참고할 기존 로고 에셋(`packages/extension/public/assets/logo.png`)이 이 저장소에는 없어 동일 톤의 핀+화살표 모티프로 `assets/logo.svg` 신규 제작
+- `assets/demo.mp4`와 푸터 GitHub 링크(`https://github.com/your-org/guider`)는 플레이스홀더 — 실 파일/URL 확보 후 교체 필요
+- 로컬 정적 서버로 4개 리소스(index.html, style.css, script.js, assets/logo.svg) 200 응답 확인
+
+## 2026-08-16 — 로고·시연 영상 실제 에셋 반영
+
+- 팀에서 전달받은 실제 로고(`assets/logo.png`, 핀+순환 화살표 모티프)로 플레이스홀더 SVG 교체. 실제 비율(734×883)에 맞춰 히어로 이미지 `width/height` 속성 보정, favicon/비디오 poster도 함께 갱신. 미사용 `assets/logo.svg`는 삭제
+- 실제 시연 영상(`assets/demo.mp4`, 1244×720 H.264/AAC, 54초, 12.4MB)을 받아 배치. ffmpeg로 무손실 remux(`-c copy -movflags +faststart`) 적용해 moov atom을 파일 앞으로 이동 — 전체 다운로드 없이 도착한 데이터부터 재생 시작 가능하도록 개선 (화질/용량 변화 없음)
+
+## 2026-08-16 — 팀 정보 최신화 및 콘텐츠 조정
+
+- 팀 섹션 명칭을 "팀 가이드라인" → "팀 조홍소"로 변경
+- 팀원 6인(이원재 PM·AI, 박성호 FE·AI, 박성진 FE, 윤민재 BE, 정찬영 BE, 김명관 AI)으로 명단 갱신, 데스크톱 그리드를 5열 → 3열로 조정
+- 팀원 아바타 placeholder를 점선 원 → 검은 원 + 프로필 아이콘(SVG data URI)으로 교체
+- 푸터의 "2026 세종특별자치시 데이터·AI 활용 경진대회 출품작" 문구 삭제, GitHub 링크를 `https://github.com/wonjae1230/Guider`로 교체
